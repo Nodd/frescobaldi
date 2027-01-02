@@ -5,7 +5,7 @@ import pathlib
 import sys
 
 # Don't require a screen for the tests, to do before any Qt import
-os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+os.environ["QT_QPA_PLATFORM"] = "offscreen"
 
 # Make the content of "frescobaldi" importable
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "frescobaldi"

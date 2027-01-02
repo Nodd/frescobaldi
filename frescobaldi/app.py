@@ -121,7 +121,8 @@ def instantiate():
     """Instantiate the global QApplication object."""
     global qApp
     args = list(map(os.fsencode, [os.path.abspath(sys.argv[0])] + sys.argv[1:]))
-    if platform.system() == "Windows":
+    # Respect an explicit QT_QPA_PLATFORM (e.g. "offscreen" in tests)
+    if platform.system() == "Windows" and "QT_QPA_PLATFORM" not in os.environ:
         args.append("-platform")
         args.append("windows:fontengine=freetype")
     qApp = QApplication(args)
