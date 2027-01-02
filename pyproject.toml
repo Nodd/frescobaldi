@@ -54,6 +54,7 @@ dev = [
 [tool.pytest.ini_options]
 pythonpath = ["frescobaldi", "i18n"]
 qt_api = "pyqt6"
+faulthandler_timeout = 30
 
 [tool.briefcase]
 project_name = "frescobaldi"
